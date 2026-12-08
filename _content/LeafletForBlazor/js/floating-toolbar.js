@@ -1,0 +1,1 @@
+export function blockMapInteraction(o) { const e = ["pointerdown", "pointermove", "pointerup", "pointercancel", "mousedown", "mousemove", "mouseup", "touchstart", "touchmove", "touchend", "wheel", "dblclick"]; for (const t of e) o.addEventListener(t, o => { o.stopPropagation() }) }

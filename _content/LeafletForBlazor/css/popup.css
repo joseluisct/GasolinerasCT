@@ -1,0 +1,22 @@
+﻿.popup-card {
+    background-color: var(--popup-background-color, white);
+    border: 1px solid rgba(0, 0, 0, .125);
+    border-radius: var(--popup-border-radius, 4px);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* ca header-ul să respecte border-radius */
+}
+
+.popup-card-header {
+    padding: 8px 12px;
+    background-color: var(--popup-header-background, rgba(0, 0, 0, .03));
+    border-bottom: 1px solid rgba(0, 0, 0, .125);
+    font-weight: 600;
+}
+
+.popup-card-body {
+    padding: 8px 12px;
+    flex: 1 1 auto;
+    overflow: auto;
+}

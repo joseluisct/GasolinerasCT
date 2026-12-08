@@ -1,0 +1,37 @@
+/* _content/LeafletForBlazor/Map.razor.rz.scp.css */
+.my-component[b-1dobxaah36] {
+    border: 2px dashed red;
+    padding: 1em;
+    margin: 1em 0;
+    background-image: url('background.png');
+}
+/* _content/LeafletForBlazor/MapComponents/MapPopup.razor.rz.scp.css */
+.popup-card[b-2mqitckg74] {
+    background-color: var(--popup-background-color, white);
+    border: 1px solid rgba(0, 0, 0, .125);
+    border-radius: var(--popup-border-radius, 4px);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* ca header-ul să respecte border-radius */
+}
+
+.popup-card-header[b-2mqitckg74] {
+    padding: 8px 12px;
+    background-color: var(--popup-header-background, rgba(0, 0, 0, .03));
+    border-bottom: 1px solid rgba(0, 0, 0, .125);
+    font-weight: 600;
+}
+
+.popup-card-body[b-2mqitckg74] {
+    padding: 8px 12px;
+    flex: 1 1 auto;
+    overflow: auto;
+}
+/* _content/LeafletForBlazor/MapObs.razor.rz.scp.css */
+.my-component[b-mn5d2yiy1n] {
+    border: 2px dashed red;
+    padding: 1em;
+    margin: 1em 0;
+    background-image: url('background.png');
+}

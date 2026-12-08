@@ -1,0 +1,79 @@
+﻿.ft-toolbar {
+    position: absolute !important;
+    display: flex;
+    align-items: stretch;
+    height: var(--ft-size);
+    background: var(--ft-bg, #ffffff);
+    border-radius: 4px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+    z-index: 10000 !important; /* peste pane-urile Leaflet */
+    user-select: none;
+    overflow: hidden;
+    /* Forțare randare peste layer-ul Leaflet în WebView */
+    /*    transform: translate3d(0, 0, 1000px) !important;
+    -webkit-transform: translate3d(0, 0, 1000px) !important;*/
+}
+
+/* Grip-ul din stânga */
+.ft-grip {
+    width: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 2px;
+    cursor: grab;
+    background: rgba(0, 0, 0, 0.06);
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+    touch-action: none; /* esențial pentru drag pe touch */
+}
+
+    .ft-grip:active {
+        cursor: grabbing;
+    }
+
+    .ft-grip span {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #888;
+    }
+
+.ft-content {
+    display: flex;
+    align-items: center;
+}
+
+    /* Butoane pătrate: lățime = înălțime (fișierul e global, ::deep nu funcționează aici) */
+    .ft-content > button,
+    .ft-content > * {
+        width: var(--ft-size);
+        height: var(--ft-size);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: none;
+        border-right: 1px solid rgba(0, 0, 0, 0.08);
+        background: transparent;
+        cursor: pointer !important;
+        font-size: calc(var(--ft-size) * 0.5);
+        color: #333;
+    }
+
+        .ft-content > *:last-child {
+            border-right: none;
+        }
+
+        .ft-content > button:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+/* Overlay-ul activ doar în timpul drag-ului */
+.ft-drag-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    cursor: grabbing;
+}

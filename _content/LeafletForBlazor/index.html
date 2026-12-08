@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSP PERMISIV PENTRU DEVELOPMENT -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;
+                   script-src * 'unsafe-inline' 'unsafe-eval' data: blob:;
+                   style-src * 'unsafe-inline';
+                   connect-src * ws: wss:;">
+
+    <title>Blazor WASM</title>
+    <base href="/" />
+</head>
+<body>
+    <!-- Componenta root Blazor se va încărca aici -->
+    <div id="app">Loading...</div>
+
+    <!-- Blazor WASM runtime -->
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

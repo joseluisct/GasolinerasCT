@@ -100,6 +100,40 @@ a, .btn-link {
     content: var(--blazor-load-percentage-text, "Loading");
 }
 
+.mapa-pagina {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--mud-palette-background, #fff);
+    overflow: hidden;
+}
+
+.mapa-pagina.mapa-oculto {
+    display: none;
+}
+
+.mapa-contenido {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* El paquete crea siempre un control de capas con una única capa; no aporta nada en este mapa. */
+.mapa-contenido .leaflet-control-layers {
+    display: none;
+}
+
+/* Oculta el crédito "Leaflet |" y deja visible la atribución de OpenStreetMap. */
+.mapa-contenido .leaflet-control-attribution > a[href="https://leafletjs.com"],
+.mapa-contenido .leaflet-control-attribution > span[aria-hidden="true"] {
+    display: none;
+}
+
 body .pwa-updater[b-pwa-updater] {
     --pwa-updater-bar-z-index: 1400;
 }

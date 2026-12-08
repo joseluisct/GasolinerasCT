@@ -1,0 +1,44 @@
+﻿.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background-color: #04AA6D !important;
+    color: white !important;
+    padding: 4px 8px;
+    font-size: 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+    .dropbtn:hover, .dropbtn:focus {
+        background-color: #3e8e41 !important;
+    }
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%; /* Plasează lista exact sub buton, nu peste el */
+    right: 0; /* Aliniat la marginea din dreapta a butonului */
+    background-color: #f1f1f1;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 2000; /* Peste elementele Leaflet */
+}
+
+    .dropdown-content a {
+        color: black;
+        padding: 8px 12px;
+        text-decoration: none;
+        display: block;
+    }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+
+    .dropdown-content.show {
+        display: block;
+    }
