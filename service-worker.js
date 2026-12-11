@@ -1,4 +1,4 @@
-/* Manifest version: hpu1pt2c */
+/* Manifest version: 9iDDIxOp */
 // Caution! Be sure you understand the caveats before publishing an application with
 // offline support. See https://aka.ms/blazor-offline-considerations
 
@@ -15,16 +15,23 @@ const offlineAssetsExclude = [ /^service-worker\.js$/ ];
 async function onInstall(event) {
     console.info('Service worker: Install');
 
+    // Activa la nueva versión en cuanto termina de instalarse, sin esperar a que
+    // se cierren todas las pestañas antiguas.
+    await self.skipWaiting();
+
     // Fetch and cache all matching items from the assets manifest
     const assetsRequests = self.assetsManifest.assets
         .filter(asset => offlineAssetsInclude.some(pattern => pattern.test(asset.url)))
         .filter(asset => !offlineAssetsExclude.some(pattern => pattern.test(asset.url)))
-        .map(asset => new Request(asset.url, { /*integrity: asset.hash, cache: 'no-cache'*/ }));
+        .map(asset => new Request(asset.url, { cache: 'no-cache' }));
     await caches.open(cacheName).then(cache => cache.addAll(assetsRequests));
 }
 
 async function onActivate(event) {
     console.info('Service worker: Activate');
+
+    // Toma el control de las pestañas abiertas con la versión nueva.
+    await self.clients.claim();
 
     // Delete unused caches
     const cacheKeys = await caches.keys();
@@ -34,16 +41,31 @@ async function onActivate(event) {
 }
 
 async function onFetch(event) {
-    let cachedResponse = null;
-    if (event.request.method === 'GET') {
-        // For all navigation requests, try to serve index.html from cache
-        // If you need some URLs to be server-rendered, edit the following check to exclude those URLs
-        const shouldServeIndexHtml = event.request.mode === 'navigate';
-
-        const request = shouldServeIndexHtml ? 'index.html' : event.request;
-        const cache = await caches.open(cacheName);
-        cachedResponse = await cache.match(request);
+    if (event.request.method !== 'GET') {
+        return fetch(event.request);
     }
 
+    const cache = await caches.open(cacheName);
+
+    // Las navegaciones (index.html) se piden siempre a la red primero: así una
+    // publicación nueva se ve al instante y no se queda servida la versión
+    // antigua desde la caché. Si no hay red, se usa la copia guardada.
+    if (event.request.mode === 'navigate') {
+        try {
+            const fresh = await fetch(event.request, { cache: 'no-cache' });
+            if (fresh && fresh.ok) {
+                cache.put('index.html', fresh.clone()).catch(() => {});
+            }
+            return fresh;
+        } catch {
+            const cached = await cache.match('index.html');
+            if (cached) {
+                return cached;
+            }
+            throw new Error('Sin red y sin copia de index.html en caché');
+        }
+    }
+
+    const cachedResponse = await cache.match(event.request);
     return cachedResponse || fetch(event.request);
 }
